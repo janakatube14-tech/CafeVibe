@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Vibe | Sales Management</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="container header-content">
+      <h1 class="logo">
+        <img src="" alt="Café Vibe Logo" class="logo-img">
+        <span class="logo-text">Café Vibe</span>
+      </h1>
+      <nav class="main-nav" id="main-nav"></nav>
+      <button class="button secondary" onclick="logout()" style="margin-left: 1rem;">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-content">
+        <h2>Sales Management Dashboard</h2>
+        <p>
+          Track sales, expenses, and profit sharing for Café Vibe. Stay on top of
+          daily performance across all channels.
+        </p>
+      </div>
+      
+      <div class="panel" style="margin-bottom: 1.5rem;">
+        <div class="panel-body">
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: end;">
+            <label style="flex: 1; min-width: 150px;">
+              Filter by Date
+              <select id="date-filter-mode" style="margin-top: 0.25rem;">
+                <option value="today">Today</option>
+                <option value="date">Specific Date</option>
+                <option value="month">Monthly</option>
+                <option value="all">All Time</option>
+              </select>
+            </label>
+            <label id="date-picker-label" style="display: none; min-width: 150px;">
+              Select Date
+              <input type="date" id="date-picker" style="margin-top: 0.25rem;">
+            </label>
+            <label id="month-picker-label" style="display: none; min-width: 150px;">
+              Select Month
+              <input type="month" id="month-picker" style="margin-top: 0.25rem;">
+            </label>
+            <button class="button" onclick="applyDateFilter()">Apply Filter</button>
+            <button class="button secondary" onclick="resetDateFilter()">Reset</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="hero-summary">
+        <div class="summary-card" style="position: relative;">
+          <span class="summary-label">Initial Capital</span>
+          <span class="summary-value" id="initial-capital-display">Rs. 20,000.00</span>
+          <button class="button secondary ghost" onclick="editInitialCapital()" style="position: absolute; top: 0.5rem; right: 0.5rem; padding: 0.25rem 0.5rem; font-size: 0.75rem;">Edit</button>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Total Sales</span>
+          <span class="summary-value" id="latest-daily-sales">Rs. 0.00</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Total Expenses</span>
+          <span class="summary-value" id="total-expenses">Rs. 0.00</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Net Profit</span>
+          <span class="summary-value" id="net-profit">Rs. 0.00</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Event Income</span>
+          <span class="summary-value" id="event-income">Rs. 0.00</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Period</span>
+          <span class="summary-value" id="filter-period" style="font-size: 0.9rem;">Today</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="grid-card">
+        <h3>Income Management</h3>
+        <p>
+          Record daily sales and event income with support for café staples and new
+          items. Monitor performance in real-time.
+        </p>
+        <a href="income.html" class="button">Go to Income</a>
+      </article>
+      <article class="grid-card">
+        <h3>Expense Management</h3>
+        <p>
+          Capture daily, fixed, and one-off expenses to understand your cost
+          structure and profitability.
+        </p>
+        <a href="expenses.html" class="button">Go to Expenses</a>
+      </article>
+      <article class="grid-card">
+        <h3>Profit Sharing</h3>
+        <p>
+          Manage stakeholder allocations and distribute profits based on
+          up-to-date sales and expense information.
+        </p>
+        <a href="profit-sharing.html" class="button">Go to Profit Sharing</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="current-year"></span> Café Vibe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
+

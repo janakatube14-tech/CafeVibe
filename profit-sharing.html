@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Vibe | Profit Sharing</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-page="profit-sharing">
+  <header class="site-header">
+    <div class="container header-content">
+      <h1 class="logo">
+        <img src="" alt="Café Vibe Logo" class="logo-img">
+        <span class="logo-text">Café Vibe</span>
+      </h1>
+      <nav class="main-nav" id="main-nav"></nav>
+      <button class="button secondary" onclick="logout()" style="margin-left: 1rem;">Logout</button>
+    </div>
+  </header>
+
+  <main class="container page-content profit-page">
+    <header class="page-header">
+      <h2>Profit Sharing</h2>
+      <p>Distribute profits among partners and stakeholders based on saved performance.</p>
+    </header>
+
+    <section class="panel">
+      <header class="panel-header">
+        <div>
+          <h3>Overview</h3>
+          <p>Review total income, expenses, and calculated profit.</p>
+        </div>
+      </header>
+      <div class="panel-body overview-cards">
+        <div class="summary-card">
+          <span class="summary-label">Initial Capital</span>
+          <span class="summary-value" id="profit-initial-capital">Rs. 0.00</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Total Income</span>
+          <span class="summary-value" id="profit-total-income">Rs. 0.00</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Total Expenses</span>
+          <span class="summary-value" id="profit-total-expenses">Rs. 0.00</span>
+        </div>
+        <div class="summary-card">
+          <span class="summary-label">Net Profit</span>
+          <span class="summary-value" id="profit-net">Rs. 0.00</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header class="panel-header">
+        <div>
+          <h3>Stakeholders</h3>
+          <p>Assign profit percentages to partners or team members.</p>
+        </div>
+        <button class="button secondary" data-action="add-stakeholder">Add Stakeholder</button>
+      </header>
+      <div class="panel-body">
+        <form class="form-grid" id="stakeholder-form">
+          <label>
+            Name
+            <input type="text" id="stakeholder-name" required>
+          </label>
+          <label>
+            Distribution Type
+            <select id="stakeholder-type" required onchange="toggleStakeholderInput()">
+              <option value="percentage">Percentage (%)</option>
+              <option value="amount">Fixed Amount (Rs.)</option>
+            </select>
+          </label>
+          <label id="stakeholder-percent-label">
+            Percentage (%)
+            <input type="number" min="0" max="100" step="0.1" id="stakeholder-percent">
+          </label>
+          <label id="stakeholder-amount-label" style="display: none;">
+            Fixed Amount (Rs.)
+            <input type="number" min="0" step="0.01" id="stakeholder-amount">
+          </label>
+          <button type="submit" class="button">Add Stakeholder</button>
+        </form>
+        
+        <div style="margin-top: 1rem; padding: 1rem; background: rgba(248, 244, 239, 0.5); border-radius: 12px; border: 1px dashed var(--border);">
+          <h4 style="margin: 0 0 0.75rem;">Monthly Profit Distribution</h4>
+          <p style="margin: 0 0 0.75rem; font-size: 0.9rem; color: var(--text-muted);">
+            Distribute profits for the current month. This will be added to expenses.
+          </p>
+          <button class="button" onclick="distributeMonthlyProfit()">💸 Distribute Monthly Profit</button>
+        </div>
+        
+
+        <section class="table-wrapper">
+          <header class="section-header">
+            <h4>Stakeholder Breakdown</h4>
+            <div class="totals">
+              <span>Total Distribution: <strong id="stakeholder-total-percent">0%</strong></span>
+            </div>
+          </header>
+          <table class="data-table" id="stakeholder-table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Percentage</th>
+                <th>Share (Rs.)</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty-state" data-empty="stakeholders">No stakeholders added yet.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header class="panel-header">
+        <div>
+          <h3>Notes</h3>
+          <p>Record decisions or special considerations for profit distribution.</p>
+        </div>
+      </header>
+      <div class="panel-body">
+        <textarea id="profit-notes" rows="6" placeholder="Add notes..."></textarea>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="current-year"></span> Café Vibe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/logo.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
+

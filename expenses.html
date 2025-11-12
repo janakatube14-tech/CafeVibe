@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Vibe | Expense Management</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-page="expenses">
+  <header class="site-header">
+    <div class="container header-content">
+      <h1 class="logo">
+        <img src="" alt="Café Vibe Logo" class="logo-img">
+        <span class="logo-text">Café Vibe</span>
+      </h1>
+      <nav class="main-nav" id="main-nav"></nav>
+      <button class="button secondary" onclick="logout()" style="margin-left: 1rem;">Logout</button>
+    </div>
+  </header>
+
+  <main class="container page-content expenses-page">
+    <header class="page-header">
+      <h2>Expense Management</h2>
+      <p>Log daily, fixed, and other expenses to monitor operational costs.</p>
+    </header>
+
+    <div style="display: flex; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 2px solid var(--border);">
+      <button class="button secondary" onclick="showExpenseSection('management')" id="expense-tab-management" style="border-bottom: 3px solid var(--accent);">Expense Management</button>
+      <button class="button secondary" onclick="showExpenseSection('items')" id="expense-tab-items">Expense Items</button>
+    </div>
+
+    <div id="expense-management-section">
+    <section class="panel">
+      <header class="panel-header">
+        <div>
+          <h3>Daily Expenses</h3>
+          <p>Select from expense items or add manually. Consumables such as sugar, fresh milk, or coffee beans.</p>
+        </div>
+      </header>
+      <div class="panel-body">
+        <div style="margin-bottom: 1.5rem; padding: 1rem; background: rgba(248, 244, 239, 0.5); border-radius: 12px; border: 1px dashed var(--border);">
+          <h4 style="margin: 0 0 0.75rem; font-size: 1rem;">Select from Expense Items</h4>
+          <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.75rem; align-items: end; margin-bottom: 0.75rem;">
+            <label style="margin: 0;">
+              Category
+              <select id="expense-category-select" style="margin-top: 0.25rem;">
+                <option value="">Select Category</option>
+              </select>
+            </label>
+            <label style="margin: 0;">
+              Item
+              <select id="expense-item-select" style="margin-top: 0.25rem;">
+                <option value="">Select Item</option>
+              </select>
+            </label>
+            <button type="button" class="button secondary" onclick="loadExpenseItemDetails()" style="white-space: nowrap;">Load</button>
+          </div>
+          <div id="expense-item-details" style="display: none; padding: 0.75rem; background: white; border-radius: 8px; margin-bottom: 0.75rem;">
+            <div style="display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.75rem; align-items: end;">
+              <label style="margin: 0;">
+                Quantity
+                <input type="number" id="expense-item-qty" min="0.01" step="0.01" placeholder="Enter quantity" style="margin-top: 0.25rem;">
+              </label>
+              <div style="display: flex; align-items: end; gap: 0.5rem;">
+                <div style="flex: 1;">
+                  <label style="margin: 0; font-size: 0.85rem; color: var(--text-muted);">Unit: <span id="expense-item-unit-display">-</span></label>
+                  <div style="font-size: 0.9rem; color: var(--text-muted);">Price: <span id="expense-item-price-display">-</span></div>
+                </div>
+              </div>
+              <button type="button" class="button" onclick="addExpenseFromItem()">Add to Expenses</button>
+            </div>
+            <div id="expense-item-total" style="margin-top: 0.5rem; font-weight: 600; color: var(--accent);"></div>
+          </div>
+        </div>
+        
+        <div style="text-align: center; color: var(--text-muted); padding: 0.5rem 0; margin: 1rem 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+          <strong>OR</strong>
+        </div>
+        
+        <h4 style="margin: 0 0 0.75rem; font-size: 1rem;">Add Manual Expense</h4>
+        <form class="form-grid" id="daily-expense-form">
+          <label>
+            Item
+            <input type="text" id="daily-expense-item" required>
+          </label>
+          <label>
+            Cost (Rs.)
+            <input type="number" min="0" step="0.01" id="daily-expense-cost" required>
+          </label>
+          <label>
+            Date
+            <input type="date" id="daily-expense-date" required>
+          </label>
+          <button type="submit" class="button">Add Expense</button>
+        </form>
+        <section class="table-wrapper">
+          <header class="section-header">
+            <h4>Daily Expense Log</h4>
+            <div class="totals">
+              <span>Total Daily Expenses: <strong id="daily-expense-total">Rs. 0.00</strong></span>
+            </div>
+          </header>
+          <table class="data-table" id="daily-expense-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Cost</th>
+                <th>Date</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty-state" data-empty="daily-expense">No daily expenses recorded yet.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header class="panel-header">
+        <div>
+          <h3>Fixed Expenses</h3>
+          <p>Regular commitments such as rent, utilities, and salaries.</p>
+        </div>
+      </header>
+      <div class="panel-body">
+        <form class="form-grid" id="fixed-expense-form">
+          <label>
+            Category
+            <select id="fixed-expense-category">
+              <option value="Building Rent">Building Rent</option>
+              <option value="Electricity & Water">Electricity & Water</option>
+              <option value="Workers' Salaries">Workers' Salaries</option>
+            </select>
+          </label>
+          <label>
+            Amount (Rs.)
+            <input type="number" min="0" step="0.01" id="fixed-expense-amount" required>
+          </label>
+          <label>
+            Due Date
+            <input type="date" id="fixed-expense-date" required>
+          </label>
+          <button type="submit" class="button">Add Fixed Expense</button>
+        </form>
+        <section class="table-wrapper">
+          <header class="section-header">
+            <h4>Fixed Expense Log</h4>
+            <div class="totals">
+              <span>Total Fixed Expenses: <strong id="fixed-expense-total">Rs. 0.00</strong></span>
+            </div>
+          </header>
+          <table class="data-table" id="fixed-expense-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Due Date</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty-state" data-empty="fixed-expense">No fixed expenses recorded yet.</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header class="panel-header">
+        <div>
+          <h3>Other Expenses</h3>
+          <p>New items, café upgrades, promotion costs, and miscellaneous.</p>
+        </div>
+        <button class="button secondary" data-action="add-other-category">Add Category</button>
+      </header>
+      <div class="panel-body">
+        <form class="form-grid" id="other-expense-form">
+          <label>
+            Category
+            <select id="other-expense-category">
+              <option value="New Items">New Items</option>
+              <option value="Cafe Upgrades">Cafe Upgrades</option>
+              <option value="Promotion Cost">Promotion Cost</option>
+              <option value="Profit Sharing">Profit Sharing</option>
+              <option value="Miscellaneous">Miscellaneous</option>
+            </select>
+          </label>
+          <label>
+            Description
+            <input type="text" id="other-expense-desc" required>
+          </label>
+          <label>
+            Amount (Rs.)
+            <input type="number" min="0" step="0.01" id="other-expense-amount" required>
+          </label>
+          <label>
+            Date
+            <input type="date" id="other-expense-date" required>
+          </label>
+          <button type="submit" class="button">Add Expense</button>
+        </form>
+        <section class="table-wrapper">
+          <header class="section-header">
+            <h4>Other Expense Log</h4>
+            <div class="totals">
+              <span>Total Other Expenses: <strong id="other-expense-total">Rs. 0.00</strong></span>
+            </div>
+          </header>
+          <table class="data-table" id="other-expense-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Date</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty-state" data-empty="other-expense">No other expenses recorded yet.</p>
+        </section>
+      </div>
+    </section>
+    </div>
+
+    <div id="expense-items-section" style="display: none;">
+      <section class="panel">
+        <header class="panel-header">
+          <div>
+            <h3>Add New Expense Item</h3>
+            <p>Create expense items with categories, subcategories, and pricing per unit.</p>
+          </div>
+        </header>
+        <div class="panel-body">
+          <form class="form-grid" id="expense-item-form">
+            <label>
+              Item Name
+              <input type="text" id="expense-item-name" placeholder="e.g., Fresh Milk, Sugar, Coffee Beans" required>
+            </label>
+            <label>
+              Main Category
+              <select id="expense-item-category" required>
+                <option value="">Select or Create Category</option>
+                <option value="Dairy">Dairy</option>
+                <option value="Ingredients">Ingredients</option>
+                <option value="Beverages">Beverages</option>
+                <option value="Supplies">Supplies</option>
+                <option value="Equipment">Equipment</option>
+                <option value="Other">Other</option>
+              </select>
+              <input type="text" id="new-category-input" placeholder="Or enter new category" style="margin-top: 0.5rem;">
+            </label>
+            <label>
+              Sub-Category
+              <select id="expense-item-subcategory">
+                <option value="">Select or Create Sub-Category</option>
+              </select>
+              <input type="text" id="new-subcategory-input" placeholder="Or enter new subcategory" style="margin-top: 0.5rem;">
+            </label>
+            <label>
+              Price per Unit (Rs.)
+              <input type="number" id="expense-item-price" placeholder="e.g., 150.50" min="0" step="0.01" required>
+            </label>
+            <label>
+              Unit Type
+              <select id="expense-item-unit" required>
+                <option value="">Select Unit</option>
+                <option value="KG">KG (Kilogram)</option>
+                <option value="Gram">Gram</option>
+                <option value="Liter">Liter</option>
+                <option value="ML">ML (Milliliter)</option>
+                <option value="Pieces">Pieces</option>
+                <option value="Box">Box</option>
+                <option value="Pack">Pack</option>
+                <option value="Bottle">Bottle</option>
+                <option value="Can">Can</option>
+                <option value="Bag">Bag</option>
+                <option value="Other">Other</option>
+              </select>
+              <input type="text" id="custom-unit-input" placeholder="Or enter custom unit" style="margin-top: 0.5rem;">
+            </label>
+            <button type="submit" class="button">Add Expense Item</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="panel">
+        <header class="panel-header">
+          <div>
+            <h3>All Expense Items</h3>
+            <p>View and manage your complete expense items catalog.</p>
+          </div>
+        </header>
+        <div class="panel-body">
+          <div id="expense-items-list" class="table-wrapper">
+            <p class="empty-state">No expense items added yet. Create your first item above!</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="current-year"></span> Café Vibe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/logo.js"></script>
+  <script src="scripts/app.js"></script>
+  <script src="scripts/expense-items.js"></script>
+  <script>
+    window.showExpenseSection = function(section) {
+      const managementSection = document.getElementById("expense-management-section");
+      const itemsSection = document.getElementById("expense-items-section");
+      const managementTab = document.getElementById("expense-tab-management");
+      const itemsTab = document.getElementById("expense-tab-items");
+
+      if (section === "management") {
+        if (managementSection) managementSection.style.display = "block";
+        if (itemsSection) itemsSection.style.display = "none";
+        if (managementTab) {
+          managementTab.style.borderBottom = "3px solid var(--accent)";
+          managementTab.style.fontWeight = "600";
+        }
+        if (itemsTab) {
+          itemsTab.style.borderBottom = "none";
+          itemsTab.style.fontWeight = "400";
+        }
+      } else {
+        if (managementSection) managementSection.style.display = "none";
+        if (itemsSection) itemsSection.style.display = "block";
+        if (itemsTab) {
+          itemsTab.style.borderBottom = "3px solid var(--accent)";
+          itemsTab.style.fontWeight = "600";
+        }
+        if (managementTab) {
+          managementTab.style.borderBottom = "none";
+          managementTab.style.fontWeight = "400";
+        }
+        // Initialize expense items if not already done
+        if (window.CafeVibeExpenseItems && typeof window.CafeVibeExpenseItems.init === "function") {
+          const data = typeof loadData === "function" ? loadData() : null;
+          const saveFn = typeof saveData === "function" ? saveData : null;
+          if (data && saveFn) {
+            window.CafeVibeExpenseItems.init(data, saveFn);
+          }
+        }
+      }
+    };
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Vibe | Expense Items Management</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-page="expense-items">
+  <header class="site-header">
+    <div class="container header-content">
+      <h1 class="logo">Café Vibe</h1>
+      <nav class="main-nav" id="main-nav"></nav>
+      <button class="button secondary" onclick="logout()" style="margin-left: 1rem;">Logout</button>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <header class="page-header">
+      <h2>Expense Items Management</h2>
+      <p>Create and manage expense items with categories, subcategories, and units for easy expense tracking.</p>
+    </header>
+
+    <section class="panel">
+      <header class="panel-header">
+        <div>
+          <h3>Add New Expense Item</h3>
+          <p>Create expense items with categories, subcategories, and pricing per unit.</p>
+        </div>
+      </header>
+      <div class="panel-body">
+        <form class="form-grid" id="expense-item-form">
+          <label>
+            Item Name
+            <input type="text" id="expense-item-name" placeholder="e.g., Fresh Milk, Sugar, Coffee Beans" required>
+          </label>
+          <label>
+            Main Category
+            <select id="expense-item-category" required>
+              <option value="">Select or Create Category</option>
+              <option value="Dairy">Dairy</option>
+              <option value="Ingredients">Ingredients</option>
+              <option value="Beverages">Beverages</option>
+              <option value="Supplies">Supplies</option>
+              <option value="Equipment">Equipment</option>
+              <option value="Other">Other</option>
+            </select>
+            <input type="text" id="new-category-input" placeholder="Or enter new category" style="margin-top: 0.5rem;">
+          </label>
+          <label>
+            Sub-Category
+            <select id="expense-item-subcategory">
+              <option value="">Select or Create Sub-Category</option>
+            </select>
+            <input type="text" id="new-subcategory-input" placeholder="Or enter new subcategory" style="margin-top: 0.5rem;">
+          </label>
+          <label>
+            Price per Unit (Rs.)
+            <input type="number" id="expense-item-price" placeholder="e.g., 150.50" min="0" step="0.01" required>
+          </label>
+          <label>
+            Unit Type
+            <select id="expense-item-unit" required>
+              <option value="">Select Unit</option>
+              <option value="KG">KG (Kilogram)</option>
+              <option value="Gram">Gram</option>
+              <option value="Liter">Liter</option>
+              <option value="ML">ML (Milliliter)</option>
+              <option value="Pieces">Pieces</option>
+              <option value="Box">Box</option>
+              <option value="Pack">Pack</option>
+              <option value="Bottle">Bottle</option>
+              <option value="Can">Can</option>
+              <option value="Bag">Bag</option>
+              <option value="Other">Other</option>
+            </select>
+            <input type="text" id="custom-unit-input" placeholder="Or enter custom unit" style="margin-top: 0.5rem;">
+          </label>
+          <button type="submit" class="button">Add Expense Item</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header class="panel-header">
+        <div>
+          <h3>All Expense Items</h3>
+          <p>View and manage your complete expense items catalog.</p>
+        </div>
+      </header>
+      <div class="panel-body">
+        <div id="expense-items-list" class="table-wrapper">
+          <p class="empty-state">No expense items added yet. Create your first item above!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="current-year"></span> Café Vibe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/app.js"></script>
+  <script src="scripts/expense-items.js"></script>
+</body>
+</html>
+

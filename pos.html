@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Vibe | Add Sale</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <style>
+    .pos-container {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 2rem;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+    .receipt-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+    }
+    .receipt-content {
+      background: white;
+      border-radius: 12px;
+      max-width: 500px;
+      width: 100%;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+    .receipt-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .receipt-header h2 {
+      margin: 0;
+      color: var(--accent-dark);
+    }
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      padding: 0;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+    }
+    .close-btn:hover {
+      background: var(--bg);
+    }
+    .receipt-body {
+      padding: 1.5rem;
+      overflow-y: auto;
+      flex: 1;
+    }
+    .receipt-info {
+      text-align: center;
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+    }
+    .receipt-line {
+      border-top: 2px dashed var(--border);
+      margin: 1rem 0;
+    }
+    .receipt-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+    }
+    .receipt-total {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-top: 0.5rem;
+    }
+    .receipt-actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      padding: 1rem 1.5rem;
+      border-top: 2px solid var(--border);
+    }
+    @media (max-width: 768px) {
+      .receipt-actions {
+        grid-template-columns: 1fr;
+      }
+    }
+    .menu-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .order-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 100px;
+      max-height: calc(100vh - 120px);
+      display: flex;
+      flex-direction: column;
+    }
+    .search-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+    .category-tabs, .subcategory-tabs {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .category-tab, .subcategory-tab {
+      padding: 0.6rem 1.2rem;
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .category-tab.active, .subcategory-tab.active {
+      background: var(--accent);
+      color: var(--card);
+      border-color: var(--accent);
+    }
+    .subcategory-tabs {
+      padding: 0.75rem;
+      background: rgba(248, 244, 239, 0.5);
+      border-radius: 8px;
+    }
+    .menu-items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .menu-item-card {
+      background: white;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .menu-item-card h3 {
+      margin: 0 0 0.75rem;
+      color: var(--text);
+      font-size: 1rem;
+    }
+    .variant-btn {
+      width: 100%;
+      padding: 0.75rem;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-dark) 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.2s;
+    }
+    .variant-btn:hover {
+      transform: translateY(-2px);
+    }
+    .order-items {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 1rem;
+      background: rgba(248, 244, 239, 0.5);
+      padding: 1rem;
+      border-radius: 12px;
+      min-height: 200px;
+    }
+    .order-item {
+      background: white;
+      padding: 0.75rem;
+      margin-bottom: 0.5rem;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .order-item-details {
+      flex: 1;
+    }
+    .order-item-name {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .order-item-variant {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg);
+      padding: 0.25rem 0.5rem;
+      border-radius: 6px;
+    }
+    .qty-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      width: 24px;
+      padding: 0;
+      color: var(--accent);
+    }
+    .order-summary {
+      background: rgba(248, 244, 239, 0.5);
+      padding: 1rem;
+      border-radius: 12px;
+      border-top: 2px solid var(--border);
+    }
+    .discount-section {
+      background: #fff3cd;
+      border: 2px solid #ffc107;
+      padding: 0.75rem;
+      border-radius: 8px;
+      margin: 0.75rem 0;
+    }
+    .discount-input-group {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .discount-input-group input {
+      flex: 1;
+    }
+    @media (max-width: 1024px) {
+      .pos-container {
+        grid-template-columns: 1fr;
+      }
+      .order-section {
+        position: static;
+        max-height: none;
+      }
+    }
+  </style>
+</head>
+<body data-page="pos">
+  <header class="site-header">
+    <div class="container header-content">
+      <h1 class="logo">
+        <img src="" alt="Café Vibe Logo" class="logo-img">
+        <span class="logo-text">Café Vibe</span>
+      </h1>
+      <nav class="main-nav" id="main-nav"></nav>
+      <button class="button secondary" onclick="logout()" style="margin-left: 1rem;">Logout</button>
+    </div>
+  </header>
+
+  <main class="container page-content" style="padding: 2rem 0;">
+    <div class="pos-container">
+      <div class="menu-section">
+        <h2 style="margin-bottom: 1rem;">Menu</h2>
+        <input type="text" class="search-input" id="search-input" placeholder="🔍 Search menu items...">
+        <div class="category-tabs" id="category-tabs"></div>
+        <div class="subcategory-tabs" id="subcategory-tabs" style="display: none;"></div>
+        <div class="menu-items-grid" id="menu-items"></div>
+      </div>
+
+      <div class="order-section">
+        <h2 style="margin-bottom: 1rem;">Current Order</h2>
+        <div style="margin-bottom: 0.75rem; font-size: 0.9rem; color: var(--text-muted);" id="order-count">0 items</div>
+        <div class="order-items" id="order-items">
+          <div style="text-align: center; padding: 2rem; color: var(--text-muted);">
+            <p>No items in order</p>
+          </div>
+        </div>
+
+        <div class="order-summary">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 0.5rem; font-size: 0.9rem;">
+            <span>Subtotal:</span>
+            <span id="subtotal">Rs. 0.00</span>
+          </div>
+
+          <div class="discount-section">
+            <div style="font-weight: 600; color: var(--text); margin-bottom: 0.5rem; font-size: 0.9rem;">💰 Apply Discount</div>
+            <div class="discount-input-group">
+              <input type="number" id="discount-amount" placeholder="Enter discount (Rs)" step="0.01" min="0">
+              <button class="button secondary" onclick="applyDiscount()">Apply</button>
+            </div>
+            <div id="discount-display" style="margin-top: 0.5rem;"></div>
+            <button class="button secondary ghost" id="remove-discount-btn" onclick="removeDiscount()" style="display: none; width: 100%; margin-top: 0.5rem;">Remove Discount</button>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; font-size: 1.25rem; font-weight: 700; color: var(--accent); padding-top: 0.75rem; border-top: 2px solid var(--border); margin-top: 0.75rem;">
+            <span>Total:</span>
+            <span id="total">Rs. 0.00</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-top: 1rem;">
+            <button class="button secondary" onclick="clearOrder()">Clear All</button>
+            <button class="button" id="checkout-btn" onclick="checkout()" disabled style="grid-column: 1 / -1;">Checkout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="current-year"></span> Café Vibe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Receipt Modal -->
+  <div id="receipt-modal" class="receipt-modal" style="display: none;">
+    <div class="receipt-content">
+      <div class="receipt-header">
+        <h2>🧾 Receipt</h2>
+        <button class="close-btn" onclick="closeReceipt()">✕</button>
+      </div>
+      <div class="receipt-body" id="receipt-body">
+        <!-- Receipt content will be inserted here -->
+      </div>
+      <div class="receipt-actions">
+        <button class="button" onclick="printReceipt()">🖨️ Print</button>
+        <button class="button secondary" onclick="saveReceipt()">💾 Save</button>
+        <button class="button secondary" onclick="closeReceipt()">❌ Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/logo.js"></script>
+  <script src="scripts/app.js"></script>
+  <script src="scripts/pos.js"></script>
+</body>
+</html>
+

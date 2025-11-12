@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Vibe | Login</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <style>
+    .login-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #8b5d33 0%, #6a4626 100%);
+      padding: 2rem;
+    }
+    .login-card {
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      padding: 3rem;
+      max-width: 450px;
+      width: 100%;
+    }
+    .login-header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+    .login-header h1 {
+      font-size: 2.5rem;
+      color: var(--accent-dark);
+      margin-bottom: 0.5rem;
+    }
+    .login-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+    .role-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .role-btn {
+      padding: 1.25rem;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: var(--card);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .role-btn:hover {
+      border-color: var(--accent);
+      background: rgba(139, 93, 51, 0.05);
+    }
+    .role-btn.active {
+      border-color: var(--accent);
+      background: var(--accent);
+      color: var(--card);
+    }
+    .role-btn .role-icon {
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .login-form {
+      display: grid;
+      gap: 1.5rem;
+    }
+    .login-form label {
+      display: grid;
+      gap: 0.5rem;
+    }
+    .login-form input {
+      width: 100%;
+    }
+    .login-btn {
+      width: 100%;
+      padding: 1rem;
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+    }
+    .error-message {
+      background: #fee;
+      color: #c33;
+      padding: 0.75rem;
+      border-radius: 8px;
+      text-align: center;
+      display: none;
+      margin-bottom: 1rem;
+    }
+    .error-message.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-card">
+      <div class="login-header">
+        <h1>☕ Café Vibe</h1>
+        <p>Sales Management System</p>
+      </div>
+      
+      <div class="error-message" id="error-message"></div>
+      
+      <div class="role-selector">
+        <button class="role-btn active" data-role="admin">
+          <span class="role-icon">👔</span>
+          <span>Admin</span>
+        </button>
+        <button class="role-btn" data-role="cashier">
+          <span class="role-icon">💼</span>
+          <span>Cashier</span>
+        </button>
+      </div>
+      
+      <form class="login-form" id="login-form">
+        <label>
+          Username
+          <input type="text" id="username" required autocomplete="username">
+        </label>
+        <label>
+          Password
+          <input type="password" id="password" required autocomplete="current-password">
+        </label>
+        <button type="submit" class="button login-btn">Login</button>
+      </form>
+    </div>
+  </div>
+  
+  <script src="scripts/auth.js"></script>
+</body>
+</html>
+

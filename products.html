@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Vibe | Product Management</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-page="products">
+  <header class="site-header">
+    <div class="container header-content">
+      <h1 class="logo">
+        <img src="" alt="Café Vibe Logo" class="logo-img">
+        <span class="logo-text">Café Vibe</span>
+      </h1>
+      <nav class="main-nav" id="main-nav"></nav>
+      <button class="button secondary" onclick="logout()" style="margin-left: 1rem;">Logout</button>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <header class="page-header">
+      <h2>Product Management</h2>
+      <p>Manage your product catalog with categories, subcategories, and variants.</p>
+    </header>
+
+    <section class="panel">
+      <header class="panel-header">
+        <div>
+          <h3>Add New Product</h3>
+          <p>Create products with multiple variants and pricing options.</p>
+        </div>
+      </header>
+      <div class="panel-body">
+        <form class="form-grid" id="product-form">
+          <label>
+            Product Name
+            <input type="text" id="product-name" placeholder="e.g., Strawberry Ice Cream" required>
+          </label>
+          <label>
+            Main Category
+            <select id="product-category" required>
+              <option value="">Select Main Category</option>
+              <option value="Cool Beverages">Cool Beverages</option>
+              <option value="Hot Items">Hot Items</option>
+              <option value="Food Items">Food Items</option>
+              <option value="Snacks">Snacks</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+          <label>
+            Sub-Category
+            <select id="product-subcategory" required>
+              <option value="">Select Sub-Category</option>
+            </select>
+          </label>
+          <label>
+            Or Enter Custom Sub-Category
+            <input type="text" id="custom-subcategory" placeholder="Leave blank if selecting above">
+          </label>
+          <label class="span-2">
+            Product Variants & Prices
+            <div id="variants-container" style="display: grid; gap: 0.75rem; margin-top: 0.5rem;">
+              <div class="variant-row" style="display: grid; grid-template-columns: 1.5fr 1fr auto; gap: 0.75rem; align-items: end;">
+                <input type="text" class="variant-name" placeholder="Variant Name (e.g., 4 Scoop)" required>
+                <input type="number" class="variant-price" placeholder="Price (Rs)" step="0.01" min="0" required>
+                <button type="button" class="button secondary ghost" onclick="removeVariant(this)">Remove</button>
+              </div>
+            </div>
+            <button type="button" class="button secondary" onclick="addVariantField()" style="margin-top: 0.75rem;">+ Add Another Variant</button>
+          </label>
+          <button type="submit" class="button">Add Product</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel">
+      <header class="panel-header">
+        <div>
+          <h3>All Products</h3>
+          <p>View and manage your complete product catalog.</p>
+        </div>
+      </header>
+      <div class="panel-body">
+        <div id="products-list" class="table-wrapper">
+          <p class="empty-state">No products added yet. Create your first product above!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="current-year"></span> Café Vibe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/logo.js"></script>
+  <script src="scripts/app.js"></script>
+  <script src="scripts/products.js"></script>
+</body>
+</html>
+

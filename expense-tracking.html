@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Vibe | Expense Tracking</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <style>
+    .filter-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      align-items: end;
+    }
+    .expense-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+    .expense-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .expense-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .expense-category-badge {
+      background: var(--accent);
+      color: var(--card);
+      padding: 0.25rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .expense-amount {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #e74c3c;
+    }
+    .expense-details {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+    .expense-group {
+      margin-bottom: 2rem;
+    }
+    .expense-group-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid var(--border);
+    }
+    @media (max-width: 768px) {
+      .filter-grid {
+        grid-template-columns: 1fr;
+      }
+      .expense-header {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body data-page="expense-tracking">
+  <header class="site-header">
+    <div class="container header-content">
+      <h1 class="logo">
+        <img src="" alt="Café Vibe Logo" class="logo-img">
+        <span class="logo-text">Café Vibe</span>
+      </h1>
+      <nav class="main-nav" id="main-nav"></nav>
+      <button class="button secondary" onclick="logout()" style="margin-left: 1rem;">Logout</button>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <header class="page-header">
+      <h2>Expense Tracking</h2>
+      <p>Track and analyze all expenses with date, month, and year filtering.</p>
+    </header>
+
+    <div class="filter-section">
+      <h3 style="margin: 0 0 1rem;">Filter Expenses</h3>
+      <div class="filter-grid">
+        <label>
+          Filter Type
+          <select id="expense-filter-mode">
+            <option value="today">Today</option>
+            <option value="date">Specific Date</option>
+            <option value="month">Monthly</option>
+            <option value="year">Yearly</option>
+            <option value="range">Date Range</option>
+            <option value="all">All Expenses</option>
+          </select>
+        </label>
+        <label id="expense-date-label" style="display: none;">
+          Select Date
+          <input type="date" id="expense-date-picker">
+        </label>
+        <label id="expense-month-label" style="display: none;">
+          Select Month
+          <input type="month" id="expense-month-picker">
+        </label>
+        <label id="expense-year-label" style="display: none;">
+          Select Year
+          <input type="number" id="expense-year-picker" min="2020" max="2100" placeholder="YYYY">
+        </label>
+        <label id="expense-start-label" style="display: none;">
+          Start Date
+          <input type="date" id="expense-start-date">
+        </label>
+        <label id="expense-end-label" style="display: none;">
+          End Date
+          <input type="date" id="expense-end-date">
+        </label>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="button" onclick="applyExpenseFilter()">Apply</button>
+          <button class="button secondary" onclick="resetExpenseFilter()">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="expense-stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Expenses</div>
+        <div class="stat-value" id="total-expenses-amount">Rs. 0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Daily Expenses</div>
+        <div class="stat-value" id="daily-expenses-amount">Rs. 0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Fixed Expenses</div>
+        <div class="stat-value" id="fixed-expenses-amount">Rs. 0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Other Expenses</div>
+        <div class="stat-value" id="other-expenses-amount">Rs. 0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Items</div>
+        <div class="stat-value" id="total-expense-items">0</div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <header class="panel-header">
+        <div>
+          <h3>Expense Records</h3>
+          <p>All expenses grouped by category.</p>
+        </div>
+      </header>
+      <div class="panel-body">
+        <div id="expenses-list">
+          <p class="empty-state">No expenses found for the selected period.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="current-year"></span> Café Vibe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/logo.js"></script>
+  <script src="scripts/app.js"></script>
+  <script src="scripts/expense-tracking.js"></script>
+</body>
+</html>
+

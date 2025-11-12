@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Vibe | Sales History</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <style>
+    .filter-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.5rem;
+    }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      align-items: end;
+    }
+    .sales-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+    .order-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .order-date-time {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+    .order-total {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+    .order-items-list {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+    .order-item-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      font-size: 0.9rem;
+    }
+    @media (max-width: 768px) {
+      .filter-grid {
+        grid-template-columns: 1fr;
+      }
+      .order-header {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body data-page="sales-history">
+  <header class="site-header">
+    <div class="container header-content">
+      <h1 class="logo">
+        <img src="" alt="Café Vibe Logo" class="logo-img">
+        <span class="logo-text">Café Vibe</span>
+      </h1>
+      <nav class="main-nav" id="main-nav"></nav>
+      <button class="button secondary" onclick="logout()" style="margin-left: 1rem;">Logout</button>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <header class="page-header">
+      <h2>Sales History</h2>
+      <p>View all POS sales with date and time period filtering.</p>
+    </header>
+
+    <div class="filter-section">
+      <h3 style="margin: 0 0 1rem;">Filter Sales</h3>
+      <div class="filter-grid">
+        <label>
+          Filter Type
+          <select id="sales-filter-mode">
+            <option value="today">Today</option>
+            <option value="date">Specific Date</option>
+            <option value="month">Monthly</option>
+            <option value="range">Date Range</option>
+            <option value="all">All Sales</option>
+          </select>
+        </label>
+        <label id="sales-date-label" style="display: none;">
+          Select Date
+          <input type="date" id="sales-date-picker">
+        </label>
+        <label id="sales-month-label" style="display: none;">
+          Select Month
+          <input type="month" id="sales-month-picker">
+        </label>
+        <label id="sales-start-label" style="display: none;">
+          Start Date
+          <input type="date" id="sales-start-date">
+        </label>
+        <label id="sales-end-label" style="display: none;">
+          End Date
+          <input type="date" id="sales-end-date">
+        </label>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="button" onclick="applySalesFilter()">Apply</button>
+          <button class="button secondary" onclick="resetSalesFilter()">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sales-stats">
+      <div class="stat-card">
+        <div class="stat-label">Total Orders</div>
+        <div class="stat-value" id="total-orders-count">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Sales</div>
+        <div class="stat-value" id="total-sales-amount">Rs. 0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Average Order</div>
+        <div class="stat-value" id="avg-order-amount">Rs. 0.00</div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <header class="panel-header">
+        <div>
+          <h3>Sales Records</h3>
+          <p>All POS orders and transactions.</p>
+        </div>
+      </header>
+      <div class="panel-body">
+        <div id="sales-list">
+          <p class="empty-state">No sales records found.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="current-year"></span> Café Vibe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/logo.js"></script>
+  <script src="scripts/app.js"></script>
+  <script src="scripts/sales-history.js"></script>
+</body>
+</html>
+

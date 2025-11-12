@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Café Vibe | Income Management</title>
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body data-page="income">
+  <header class="site-header">
+    <div class="container header-content">
+      <h1 class="logo">
+        <img src="" alt="Café Vibe Logo" class="logo-img">
+        <span class="logo-text">Café Vibe</span>
+      </h1>
+      <nav class="main-nav" id="main-nav"></nav>
+      <button class="button secondary" onclick="logout()" style="margin-left: 1rem;">Logout</button>
+    </div>
+  </header>
+
+  <main class="container page-content income-page">
+    <header class="page-header">
+      <h2>Income Management</h2>
+      <p>Track event income and view sales history. Daily sales are handled through the POS system.</p>
+      <a href="sales-history.html" class="button" style="margin-top: 0.75rem;">View Sales History</a>
+    </header>
+
+    <section class="panel">
+      <header class="panel-header">
+        <div>
+          <h3>Event Income</h3>
+          <p>Capture income from special events such as birthdays or anniversaries.</p>
+        </div>
+        <button class="button secondary" data-action="add-event">Add Event</button>
+      </header>
+      <div class="panel-body">
+        <form class="form-grid" id="event-income-form">
+          <label>
+            Event Name
+            <input type="text" id="event-name" required>
+          </label>
+          <label>
+            Date
+            <input type="date" id="event-date" required>
+          </label>
+          <label>
+            Income (Rs.)
+            <input type="number" min="0" step="0.01" id="event-income" required>
+          </label>
+          <label class="span-2">
+            Notes
+            <textarea id="event-notes" rows="2" placeholder="Optional notes about the event"></textarea>
+          </label>
+          <button type="submit" class="button">Record Event</button>
+        </form>
+
+        <section class="table-wrapper">
+          <header class="section-header">
+            <h4>Event Income Log</h4>
+            <div class="totals">
+              <span>Events: <strong id="event-count">0</strong></span>
+              <span>Total Income: <strong id="event-total-income">Rs. 0.00</strong></span>
+            </div>
+          </header>
+          <table class="data-table" id="event-income-table">
+            <thead>
+              <tr>
+                <th>Event</th>
+                <th>Date</th>
+                <th>Income</th>
+                <th>Notes</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <p class="empty-state" data-empty="event-income">No event income recorded yet.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; <span id="current-year"></span> Café Vibe. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/logo.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
+
